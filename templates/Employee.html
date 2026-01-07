@@ -1,0 +1,73 @@
+{% extends 'master/base.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+<table>
+  <tr>
+    <th>name</th>
+    <th>Basic_Salary</th>
+    <th>overtime_hours</th>
+    <th>hra_percent</th>
+    <th>da_percent</th>
+    <th>ta_percent</th>
+    <th>Overtime</th>
+    <th>Bonus</th>
+    <th>Gross_Salary</th>
+    <th>actions</th>
+  </tr>
+  
+  {% for i in employee %}
+<tr>
+    <td>{{ i.name }}</td>
+    <td>{{ i.basic_salary }}</td>
+    <td>{{ i.overtime_hours }}</td>
+    <td>{{ i.hra_percent }}</td>
+    <td>{{ i.da_percent }}</td>
+    <td>{{ i.ta_percent }}</td>
+    <td>{{ i.overtime_amount }}</td>
+    <td>{{ i.bonus }}</td>
+    <td>{{ i.gross_salary }}</td>
+    <td>
+        <a href="{% url 'Edit_Employee' i.id %}">edit</a>
+        <a href="{% url 'delete_Employee' i.id %}">delete</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="10">No employees found</td></tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
+{% endblock body %}
